@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         mb. HYPER MOULINETTE
-// @version      2025.8.30
-// @description  musicbrainz.org: Mass PUT or DELETE releases in a collection from an edit search, an other collection, or a tag
+// @version      2026.12.13
+// @description  musicbrainz.org: Mass Add or Remove releases in a collection from an edit search, another collection, or a tag
 // @namespace    https://github.com/jesus2099/konami-command
 // @supportURL   https://github.com/jesus2099/konami-command/labels/mb_HYPER-MOULINETTE
 // @downloadURL  https://github.com/jesus2099/konami-command/raw/master/mb_HYPER-MOULINETTE.user.js
@@ -40,10 +40,10 @@ if (self.location.href.match(/\/collections/) && document.querySelector("h1").te
 	var collectionHeaders = document.querySelectorAll("table.tbl > thead > tr");
 	for (var th = 0; th < collectionHeaders.length; th++) {
 		if (collectionHeaders[th].textContent.match(/Veröffentlichungen|Väljalasked|Releases|Publicaciones|Parutions|Pubblicazioni|Uitgaves|Julkaisut|Κυκλοφορίες|リリース/i)) {
-			collectionHeaders[th].appendChild(createTag("th", {a: {class: "hypermouli-header"}}, [userjs.name.replace(/.+\. /, "") + (self.opera ? " (does not work in Opera!)" : ""), createTag("br"), GM_info.script.description.replace(/.+:/, "")]));
+			collectionHeaders[th].appendChild(createTag("th", {a: {class: "hypermouli-header"}, s: {whiteSpace: "collapse"}}, [userjs.name.replace(/.+\. /, "") + (self.opera ? " (does not work in Opera!)" : ""), createTag("br"), GM_info.script.description.replace(/.+:/, "")]));
 			var columns = collectionHeaders[th].parentNode.parentNode.querySelectorAll("table.tbl > tbody > tr");
 			for (var c = 0; c < columns.length; c++) {
-				columns[c].appendChild(createTag("td", {}, [createTag("a", {e: {click: mouli}}, "Put"), " | ", createTag("a", {e: {click: mouli}}, "Delete")]));
+				columns[c].appendChild(createTag("td", {}, [createTag("a", {e: {click: mouli}}, "Add"), " | ", createTag("a", {e: {click: mouli}}, "Remove")]));
 			}
 		}
 	}
@@ -53,8 +53,9 @@ if (self.location.href.match(/\/collections/) && document.querySelector("h1").te
 // ==========================================================================
 function mouli() {
 	target = this.parentNode.parentNode.querySelector("a[href*='/collection/']").getAttribute("href").match(re_GUID);
-	method = this.textContent.toLowerCase();
-	source = prompt("Please paste your release edit search or other collection URL here.\nIt will parse these pages to modify the previously mentionned collection.", localStorage.getItem(userjs.id + "_" + method + "-source") || "");
+	var link = this.textContent.toLowerCase();
+	method = {add: "put", remove: "delete"}[link];
+	source = prompt("Please paste your release edit search, other collection, or tag URL here.\nIt will parse these pages in order to " + link + " releases " + (link == "add" ? "to" : "from") + " the collection.", localStorage.getItem(userjs.id + "_" + method + "-source") || "");
 	client = userjs.name.replace(/^mb\. /, "").replace(/ /g, ".").toLowerCase() + "-" + GM_info.script.version;
 	if (target && method.match(/^(put|delete)$/i) && source) {
 		localStorage.setItem(userjs.id + "_" + method + "-source", source);
@@ -67,7 +68,7 @@ function mouli() {
 			modal(createTag("p", {}, "(loading first page of an edit search is always long)"));
 		}
 		loadForExtract(source.replace(/([?&])page=\d+&*/g, "$1") + (source.match(/\?/) ? "&" : "?") + "page=1");
-	} else {
+	} else if (source !== null) {
 		alert("syntax error\ntarget: " + target + "\nmethod: " + method + " (should be either “put” or “delete”)\nsource: " + source);
 	}
 }
