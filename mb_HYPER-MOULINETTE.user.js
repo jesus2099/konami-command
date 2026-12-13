@@ -27,9 +27,9 @@ var re_GUID = new RegExp(stre_GUID);
 var account = document.querySelector("ul.menu li.account");
 var target, method, source, client, loaders = [];
 var crawlType = {
-	"^/collection/": "div#page table.tbl tbody a[href*='/release/']",
-	"^/search/edits": "div.edit-details a[href*='/release/']",
-	"/tag/[^/]+/release\\?page=\\d+$": "a[href^='/release/']",
+	"^/collection/": "div#page table.tbl tbody a[href^='/release/']:not([href$='/cover-art'])",
+	"^/search/edits": "div.edit-details a[href^='/release/']:not([href$='/cover-art'])",
+	"/tag/[^/]+/release\\?page=\\d+$": "#page a[href^='/release/']",
 };
 var genuineTitle = document.title;
 // ==========================================================================
