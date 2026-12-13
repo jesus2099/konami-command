@@ -40,7 +40,7 @@ if (self.location.href.match(/\/collections/) && document.querySelector("h1").te
 	var collectionHeaders = document.querySelectorAll("table.tbl > thead > tr");
 	for (var th = 0; th < collectionHeaders.length; th++) {
 		if (collectionHeaders[th].textContent.match(/Veröffentlichungen|Väljalasked|Releases|Publicaciones|Parutions|Pubblicazioni|Uitgaves|Julkaisut|Κυκλοφορίες|リリース/i)) {
-			collectionHeaders[th].appendChild(createTag("th", {a: {class: "hypermouli-header"}, s: {whiteSpace: "collapse"}}, [userjs.name.replace(/.+\. /, "") + (self.opera ? " (does not work in Opera!)" : ""), createTag("br"), GM_info.script.description.replace(/.+:/, "")]));
+			collectionHeaders[th].appendChild(createTag("th", {a: {class: "hypermouli-header"}, s: {whiteSpace: "collapse"}}, [userjs.name.replace(/.+\. /, ""), createTag("br"), GM_info.script.description.replace(/.+:/, "")]));
 			var columns = collectionHeaders[th].parentNode.parentNode.querySelectorAll("table.tbl > tbody > tr");
 			for (var c = 0; c < columns.length; c++) {
 				columns[c].appendChild(createTag("td", {}, [createTag("a", {e: {click: mouli}}, "Add"), " | ", createTag("a", {e: {click: mouli}}, "Remove")]));
@@ -127,32 +127,28 @@ function loadForExtract(page) {
 	xhr.sendDebug(null);
 }
 function requestForAction(method, url) {
-	if (self.opera) {
-		modal(createTag("p", {}, ["Will not perform ", createTag("a", {a: {href: url, target: "_blank"}}, method), " (auth-digest does not work in Opera)."]));
-	} else {
-		var xhr = new XMLHttpRequest();
-		loaders[xhr.getID()] = {method: method, url: url, maxRetry: 5};
-		xhr.addEventListener("load", function(event) {
-			var node, res = this.responseXML.documentElement;
-			var msg = createTag("fragment", {}, ["Releases “", createTag("a", {a: {title: loaders[this.getID()].method, href: loaders[this.getID()].url, target: "_blank"}}, loaders[this.getID()].method), "” on collection "]);
-			if ((node = res.querySelector("message text")) && node.textContent.match(/ok/i)) {
-				modal(createTag("p", {}, [msg, "OK."]));
-			} else {
-				modal(createTag("p", {}, [msg, "failed.\n\n" + res.textContent]));
-			}
-		});
-		xhr.addEventListener("error", function(event) {
-			if (--loaders[this.getID()].maxRetry > 0) {
-				modal(createTag("fragment", {}, ["Error performing ", createTag("a", {a: {title: loaders[this.getID()].method, href: loaders[this.getID()].url, target: "_blank"}}, "“" + loaders[this.getID()].method + "” method"), ", retrying…"]));
-				requestForAction(loaders[this.getID()].method, loaders[this.getID()].url);
-			} else {
-				alert("XHR-" + this.getID() + " ERROR " + this.status + "\nStopped retrying.\n" + loaders[this.getID].url + "\n\n" + this.responseText);
-			}
-		});
-		xhr.openDebug(method, url);
-		xhr.overrideMimeType("text/xml");
-		xhr.sendDebug(null);
-	}
+	var xhr = new XMLHttpRequest();
+	loaders[xhr.getID()] = {method: method, url: url, maxRetry: 5};
+	xhr.addEventListener("load", function(event) {
+		var node, res = this.responseXML.documentElement;
+		var msg = createTag("fragment", {}, ["Releases “", createTag("a", {a: {title: loaders[this.getID()].method, href: loaders[this.getID()].url, target: "_blank"}}, loaders[this.getID()].method), "” on collection "]);
+		if ((node = res.querySelector("message text")) && node.textContent.match(/ok/i)) {
+			modal(createTag("p", {}, [msg, "OK."]));
+		} else {
+			modal(createTag("p", {}, [msg, "failed.\n\n" + res.textContent]));
+		}
+	});
+	xhr.addEventListener("error", function(event) {
+		if (--loaders[this.getID()].maxRetry > 0) {
+			modal(createTag("fragment", {}, ["Error performing ", createTag("a", {a: {title: loaders[this.getID()].method, href: loaders[this.getID()].url, target: "_blank"}}, "“" + loaders[this.getID()].method + "” method"), ", retrying…"]));
+			requestForAction(loaders[this.getID()].method, loaders[this.getID()].url);
+		} else {
+			alert("XHR-" + this.getID() + " ERROR " + this.status + "\nStopped retrying.\n" + loaders[this.getID].url + "\n\n" + this.responseText);
+		}
+	});
+	xhr.openDebug(method, url);
+	xhr.overrideMimeType("text/xml");
+	xhr.sendDebug(null);
 }
 // =====================================
 // ## hacked from COLLECTION HIGHLIGHTER
