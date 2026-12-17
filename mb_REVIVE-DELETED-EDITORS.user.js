@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         mb. REVIVE DELETED EDITORS
-// @version      2026.9.22
+// @version      2026.12.17
 // @description  musicbrainz.org: reveal deleted editors’ names and emphasizes your own name to standout in MB pages
 // @namespace    https://github.com/jesus2099/konami-command
 // @supportURL   https://github.com/jesus2099/konami-command/labels/mb_REVIVE-DELETED-EDITORS
@@ -117,6 +117,7 @@ var editors = {
 	  "1460614": ["2015-11-29", "2022-05-20", "LevisGuy569"],
 	  "1481087": ["2015-12-22", "2016-11-13", "FEarBG"],
 	  "1525830": ["2016-02-12", "2020-11-14", "Indya_UKMusic"],
+	  "1551885": ["2016-03-14", "2026-10-14", "dashv"],
 	  "1603482": ["2016-05-12", "2016-05-13", "kemecat"],
 	  "1629393": ["2016-06-08", "2016-06-28", "Minaya69"],
 	  "1642944": ["2016-06-23", "2016-10-21", "🖕"],
