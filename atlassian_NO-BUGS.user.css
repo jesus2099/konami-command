@@ -27,6 +27,8 @@
 		div:has(> div[role='presentation'] > div > button[data-testid='platform-ai-button']),
 		[data-testid='object-sidebar-control'] > div:has(button[data-testid='audio-button']),
 		[data-testid='object-sidebar-control'] > div:has(> button[data-testid='sidebar-feedback-button']),
+		[data-testid='object-sidebar-control'] > div:has(> button[data-testid='sidebar-loom-button']),
+		[data-testid='object-sidebar-control'] > div[data-testid='sidebar-remix-button-container'],
 		[data-testid='app-navigation-ai-mate'],
 		div[data-testid='browser-extension-banner']:has(span[aria-label='Rovo']),
 		/* big bottom-right button (below floating tool bar) */
