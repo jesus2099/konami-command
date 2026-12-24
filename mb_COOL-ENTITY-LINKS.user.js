@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         mb. COOL ENTITY LINKS
-// @version      2025.8.30
+// @version      2026.12.24
 // @description  musicbrainz.org: In some pages like edits, blog, forums, chatlogs, tickets, annotations, etc. it will prefix entity links with an icon, shorten and embelish all sorts of MB links (cdtoc, entities, tickets, bugs, edits, etc.).
 // @namespace    https://github.com/jesus2099/konami-command
 // @supportURL   https://github.com/jesus2099/konami-command/labels/mb_COOL-ENTITY-LINKS
@@ -46,6 +46,7 @@ var entities = {
 	instrument: {path: "/instrument/", icon: "instrument.svg"},
 	isrc: {path: "/isrc/", id: "[a-z]{2}-?[a-z0-9]{3}-?[0-9]{2}-?[0-9]{5}", icon: "recording.svg"},
 	label: {path: "/label/", icon: "label.svg"},
+	medium: {path: "/medium/", icon: "release.svg"},
 	place: {path: "/place/", icon: "place.svg"},
 	recording: {path: "/recording/", icon: "recording.svg"},
 	release: {path: "/release/", icon: "release.svg"},
